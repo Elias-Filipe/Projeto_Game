@@ -13,6 +13,9 @@ public class Game extends Canvas implements Runnable, KeyListener {
     private Thread thread;
     private boolean isRunning = true;
 
+    public static final int WIDTH = 720;
+    public static final int HEIGHT = 480;
+
     @Override
     public void keyTyped(KeyEvent e) {
 
@@ -62,7 +65,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
         JFrame frame = new JFrame("Zelda Mini Clone");
 
         frame.add(this);
-        frame.setSize(720, 480);
+        frame.setSize(WIDTH, HEIGHT);
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

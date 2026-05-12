@@ -28,7 +28,7 @@ public class Blocks {
     public void render(Graphics g) {
 
         g.setColor(color);
-        g.fillRect(x, y, width, height);
+        g.fillRect(x - Camera.x, y - Camera.y, width, height);
     }
 
     public Rectangle getBounds() {

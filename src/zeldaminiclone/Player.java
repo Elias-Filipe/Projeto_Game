@@ -3,8 +3,14 @@ package zeldaminiclone;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 
 public class Player {
+
+    private BufferedImage sprite;
 
     public int x = 100;
     public int y = 100;
@@ -15,6 +21,15 @@ public class Player {
     public boolean right, left, up, down;
 
     public int speed = 5;
+
+    public Player() {
+
+        try {
+            sprite = ImageIO.read(getClass().getResource("/res/sprites/player.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     public void tick() {
 
@@ -45,11 +60,15 @@ public class Player {
                 y += speed;
             }
         }
+
+        Camera.x = Camera.clamp(this.x - (Game.WIDTH / 2), 0, World.WIDTH * 32 - Game.WIDTH);
+
+        Camera.y = Camera.clamp(this.y - (Game.HEIGHT / 2), 0, World.HEIGHT * 32 - Game.HEIGHT);
+
     }
 
     public void render(Graphics g) {
-        g.setColor(Color.BLUE);
-        g.fillRect(x, y, width, height);
+        g.drawImage(sprite, x - Camera.x, y - Camera.y, width, height, null);
     }
 
     public Rectangle getBounds() {
