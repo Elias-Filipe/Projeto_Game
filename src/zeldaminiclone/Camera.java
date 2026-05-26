@@ -17,5 +17,4 @@ public class Camera {
 
         return current;
     }
-
 }

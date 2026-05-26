@@ -1,8 +1,8 @@
 package zeldaminiclone;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 
 public class Blocks {
 
@@ -12,9 +12,12 @@ public class Blocks {
     public int width;
     public int height;
 
-    public Color color;
+    public BufferedImage sprite;
 
-    public Blocks(int x, int y, int width, int height, Color color) {
+    public boolean isWall;
+
+    public Blocks(int x, int y, int width, int height,
+                  BufferedImage sprite, boolean isWall) {
 
         this.x = x;
         this.y = y;
@@ -22,13 +25,19 @@ public class Blocks {
         this.width = width;
         this.height = height;
 
-        this.color = color;
+        this.sprite = sprite;
+
+        this.isWall = isWall;
     }
 
     public void render(Graphics g) {
 
-        g.setColor(color);
-        g.fillRect(x - Camera.x, y - Camera.y, width, height);
+        g.drawImage(sprite,
+                x - Camera.x,
+                y - Camera.y,
+                width,
+                height,
+                null);
     }
 
     public Rectangle getBounds() {
